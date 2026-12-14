@@ -16,7 +16,9 @@ for airport in airports:
     ### Download all files and get file listings for all types and cycles found
     DAPfiles = source.getDAPfiles(airport)
     for cycle in DAPfiles:
-        output.combinePDF(airport,"DAP",cycle)
+        if len(cycle['files']) > 0:
+            output.combinePDF(airport,"DAP",cycle)
     ERSAfiles = source.getERSAfiles(airport)
     for cycle in ERSAfiles:
-        output.combinePDF(airport,"ERSA",cycle)
+        if len(cycle['files']) > 0:
+            output.combinePDF(airport,"ERSA",cycle)

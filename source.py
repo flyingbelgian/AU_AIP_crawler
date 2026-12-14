@@ -109,7 +109,6 @@ for data in AIP_link_data:
             print("Invalid DAP count")
             quit()
         DAP_listing_html = getSource(rootURL+data['link'])
-        log.debug(DAP_listing_html)
         DAP_cycle =  DAP_listing_html.text.split("DAP ",1)[1].split(" - ",1)[0]
         DAP_menu_links.append({
             "link":DAP_listing_link,
@@ -144,8 +143,9 @@ def getDAPfiles(airport):
         relevant_lines = []
         relevant = False
         for line in all_lines:
-            if airport in line:
+            if airport in line and "option" not in line:
                 # Start recording all lines from when airport is first mentioned
+                # As of Aug 2026 there are additional lines saying "...option YSXX..." which do not indicate the start of the relevant aerodrome section, hence the exclusion for "option"
                 relevant = True
                 log.debug(f"Start of relevant lines for {airport} DAP links: {line}")
             else:
@@ -165,15 +165,20 @@ def getDAPfiles(airport):
                 quotes='"'
             else:
                 quotes=''
-            name = line.split(f'.pdf{quotes}>')[1].split("</a>")[0]
-            file = line.split(f'href={quotes}')[1].split(f'{quotes}>')[0]
-            url = DAPcycle_URLroot + file
-            # Store information as library in list of files to be downloaded
-            DAPcycle_files.append({
-                "name":name,
-                "file":file,
-                "url":url
-                })
+            log.debug(line)
+            # use try to avoid the process crashing when incorrect relevant lines are identified. this to be removed when the filtering of relevant lines is deemed correct
+            try:
+                name = line.split(f'.pdf{quotes}>')[1].split("</a>")[0]
+                file = line.split(f'href={quotes}')[1].split(f'{quotes}>')[0]
+                url = DAPcycle_URLroot + file
+                # Store information as library in list of files to be downloaded
+                DAPcycle_files.append({
+                    "name":name,
+                    "file":file,
+                    "url":url
+                    })
+            except Exception:
+                pass
         ### Download all the files in the list of files to be downloaded
         DAP_filecount = 1 # Ticker to track number of files downloaded against total
         for DAPcycle_file in DAPcycle_files:
