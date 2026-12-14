@@ -8,6 +8,7 @@ Required modules (install these with pip install):
 - os (no longer required, included with Python install)
 - PyMuPDF
 - requests
+- python-dateutil
 
 USAGE:
 - List all aerodromes for which updates are required in aerodromes.csv (1 entry per line)
