@@ -1,7 +1,7 @@
 # AU_AIP_crawler
 Automatically download updated AU AIP data
 
-Required modules (install these with pip install):
+Required modules (install these with pip install, or use requirements.txt when creating venv):
 - beautifulsoup4
 - csv (no longer required, included with Python install)
 - datetime
